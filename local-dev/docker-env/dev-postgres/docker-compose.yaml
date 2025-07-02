@@ -1,0 +1,24 @@
+services:
+  dev-postgres:
+    image: postgres:16-bullseye
+    container_name: dev-postgres
+    ports:
+      - 5432:5432
+    privileged: true
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+    volumes:
+      - dev-postgres-data:/var/lib/postgresql/data
+    networks:
+      - dev
+
+networks:
+  dev:
+    external: true
+
+volumes:
+  dev-postgres-data:
+    external: true
+    name: dev-postgres-data
+

@@ -1,0 +1,24 @@
+server:
+  port: ${APP_PORT:12130}
+
+spring:
+  application:
+    name: @artifactId@
+  cloud:
+    discovery:
+      client:
+        simple:
+          instances:
+            sf-backend:
+              - uri: http://${SVC_HOST_SF_BACKEND:localhost}:12100
+
+    gateway:
+      mvc:
+        routes:
+          - id: sf-backend
+            uri: lb://sf-backend
+            predicates:
+              - Path=/sci-friend/**
+sf-auth:
+  secret: ${SF_USER_JWT_SECRET_KEY:a5299e1c7cdae76fb3012bf5ce990ede59312409f45e84d15b8dee7d18367c92}
+  algorithm: ${SF_USER_JWT_ALGO:HS256}

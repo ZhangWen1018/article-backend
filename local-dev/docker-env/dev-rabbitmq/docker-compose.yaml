@@ -1,0 +1,25 @@
+services:
+  
+  dev-rabbitmq:
+    image: rabbitmq:4-management
+    container_name: dev-rabbitmq
+    ports:
+      - 5672:5672
+      - 15672:15672
+    environment:
+      - RABBITMQ_DEFAULT_USER=admin
+      - RABBITMQ_DEFAULT_PASS=bitnami
+    volumes:
+      - dev-rabbitmq-data:/var/lib/rabbitmq
+    networks:
+      - dev
+
+
+networks:
+  dev:
+    external: true
+
+volumes:
+  dev-rabbitmq-data:
+    external: true
+    name: dev-rabbitmq-data
